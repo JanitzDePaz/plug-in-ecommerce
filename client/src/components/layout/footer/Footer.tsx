@@ -1,8 +1,4 @@
 import { Link } from "react-router";
-import facebookLogo from "../../../assets/icons/social/Facebook.png";
-import instagramLogo from "../../../assets/icons/social/Instagram.png";
-import xLogo from "../../../assets/icons/social/X.png";
-import whatsappLogo from "../../../assets/icons/social/Whatsapp.png";
 import { SocialMediaLink } from "src/components/buttons/SocialMediaLink";
 import { InstagramIcon } from "src/components/icons/InstagramIcon";
 import { TwitterIcon } from "src/components/icons/TwitterIcon";
