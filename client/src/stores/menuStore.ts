@@ -10,7 +10,7 @@ export const searchStorage = create<searchProp>((set) => ({
   searchInput: false,
   toggleSearchInput: () =>
     set((state) => ({ searchInput: !state.searchInput })),
-  outSearch: () => ({ searchInput: false }),
+  outSearch: () => set({ searchInput: false }),
 }));
 
 export const cartStorage = create<cartProp>((set) => ({
