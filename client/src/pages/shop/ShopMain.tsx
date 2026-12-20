@@ -6,9 +6,18 @@ import { filterStorage } from "src/stores/shopStore";
 import { sortStorage } from "src/stores/shopStore";
 import clsx from "clsx";
 import { loading } from "src/animations/loadingAnimation";
+import { useSearchParams } from "react-router";
+
+const normalizeSearchText = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("es");
 
 export const ShopMain = () => {
   const [productData, setProductData] = useState<ProductCardsData[]>([]);
+  const [searchParams] = useSearchParams();
+  const searchTerm = normalizeSearchText(searchParams.get("search") ?? "");
   const categoryFilter = categoryFilterStorage((e) => e.categoryFilter);
   const changeMaxPrice = filterStorage((e) => e.setMaxPrice);
   const changeAbsoluteMaxPrice = filterStorage((e) => e.setAbsoluteMaxPrice);
@@ -50,11 +59,21 @@ export const ShopMain = () => {
   }, [productData]);
 
   const filteredData = productData.filter((obj) => {
+    const searchableText = normalizeSearchText(
+      `${obj.name} ${obj.slug} ${obj.category}`,
+    );
+    const filteredBySearch =
+      !searchTerm || searchableText.includes(searchTerm);
     const filteredByCategory =
       categoryFilter === "Empty" ? true : obj.category === categoryFilter;
     const filteredByPrice = obj.price >= minPrice && obj.price <= maxPrice;
     const filteredByRate = obj.rate / 2 >= minRate && obj.rate / 2 <= maxRate;
-    return filteredByCategory && filteredByPrice && filteredByRate;
+    return (
+      filteredBySearch &&
+      filteredByCategory &&
+      filteredByPrice &&
+      filteredByRate
+    );
   });
 
   switch (sortBy) {
