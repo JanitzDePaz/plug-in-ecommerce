@@ -103,7 +103,7 @@ export const CartMenu = () => {
       </Show>
 
       <Show when="signed-out">
-        <p className="text-2xl text-center">Registrate y disfruta de tu carrito</p>
+        <p className="text-2xl text-center">Inicia sesion y disfruta de tu carrito</p>
         <Link to="/inicio-sesion">
           <button className="mt-5 py-4 px-10 bg-black text-white rounded-full text-xl cursor-pointer" onClick={() => toggleCart()}>
             Inicia sesión
