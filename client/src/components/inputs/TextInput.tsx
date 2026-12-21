@@ -1,18 +1,43 @@
 import clsx from "clsx";
 
-type TextInputType = {
-    id: string;
-    type?: string;
-    required?: boolean;
-    placeholder: string;
-    classname?: string;
-    onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+type TextInputProps = {
+  id: string;
+  type?: string;
+  required?: boolean;
+  placeholder: string;
+  classname?: string;
+  value?: string;
+  readOnly?: boolean;
+  autoComplete?: string;
+  onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
+};
 
-}
-export const TextInput = ({id, type, required, placeholder, classname, onChange} : TextInputType) => {
-    return(
-        <div className="flex flex-col gap-2 w-full">
-            <input type={type == null ? "text" : type} id={id} placeholder={placeholder} required={required == null ? false : required} size={20} className={clsx("bg-[#f3f3f4] text-[#0d0c22] placeholder:text-[#9e9ea7] py-2 lg:py-4 px-4 lg:px-8 border-0 shadow-2xl rounded-lg text-lg lg:text-xl focus:outline-none focus:ring-2 focus:ring-[#66a6d1]" , classname == null ? "" : ` ${classname}`) } onChange={onChange} />
-        </div>
-    )
-}
+export const TextInput = ({
+  id,
+  type = "text",
+  required = false,
+  placeholder,
+  classname,
+  value,
+  readOnly = false,
+  autoComplete,
+  onChange,
+}: TextInputProps) => (
+  <div className="flex w-full flex-col gap-2">
+    <input
+      id={id}
+      type={type}
+      placeholder={placeholder}
+      required={required}
+      size={20}
+      value={value}
+      readOnly={readOnly}
+      autoComplete={autoComplete}
+      className={clsx(
+        "rounded-lg border-0 bg-[#f3f3f4] px-4 py-2 text-lg text-[#0d0c22] shadow-2xl placeholder:text-[#9e9ea7] focus:outline-none focus:ring-2 focus:ring-[#66a6d1] lg:px-8 lg:py-4 lg:text-xl",
+        classname,
+      )}
+      onChange={onChange}
+    />
+  </div>
+);

@@ -4,10 +4,7 @@ import { Link, Navigate, useNavigate } from "react-router";
 import { useAuth, useSignIn } from "@clerk/react";
 import { useState } from "react";
 import { getClerkError } from "~/utils/clerkErrors";
-
-const usernameRegex = /^[a-zA-Z0-9_-]{4,15}$/;
-const emailRegex = /(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))/;
-const passwordRegex = /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$ %^&*-.,]).{8,}$/;
+import { emailRegex, passwordRegex, usernameRegex } from "~/utils/authValidation";
 
 export default function Login() {
   const { signIn } = useSignIn();
